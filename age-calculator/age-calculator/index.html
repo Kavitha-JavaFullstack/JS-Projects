@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detailed Age Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .calculator-card {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      margin-bottom: 25px;
+      color: #007bff;
+      font-size: 2.2em;
+    }
+    .input-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      font-size: 1.1em;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #555;
+    }
+    input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1em;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    input[type="date"]:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+    .result-box {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #e9f5ff;
+      border: 1px solid #cce5ff;
+      border-radius: 8px;
+      display: none;
+    }
+    .result-box.show {
+      display: block; 
+    }
+    .result-text {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator-card">
+    <h1>Age Calculator 🎂</h1>
+
+    <div class="input-group">
+      <label for="dob">Enter your Date of Birth:</label>
+      <input type="date" id="dob">
+    </div>
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result-box" id="result-container">
+      <p class="result-text" id="result-text"></p>
+    </div>
+  </div>
+
+  <script>
+    function calculateAge() {
+      const dob = document.getElementById("dob").value;
+      const resultContainer = document.getElementById("result-container");
+      const resultText = document.getElementById("result-text");
+
+      if (!dob) {
+        resultText.textContent = "Please select a date!";
+        resultContainer.classList.add('show');
+        return;
+      }
+
+      const birthDate = new Date(dob);
+      const today = new Date();
+
+      let years = today.getFullYear() - birthDate.getFullYear();
+      let months = today.getMonth() - birthDate.getMonth();
+      let days = today.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months--;
+        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      resultText.textContent = `${years} Years, ${months} Months, ${days} Days`;
+      resultContainer.classList.add('show');
+    }
+  </script>
+</body>
+</html>

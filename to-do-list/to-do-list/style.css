@@ -1,0 +1,76 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #c2c0d3;
+  color: rgb(20, 16, 226);
+  text-align: center;
+  background-image: url('./assets/to-do-list.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+ 
+}
+
+.container {
+  background: #ee0808ee;
+  padding: 20px;
+  margin: 50px auto;
+  width: 300px;
+  border-radius: 10px;
+}
+
+input {
+  padding: 8px;
+  width: 70%;
+  border: none;
+  border-radius: 4px;
+}
+
+button {
+  padding: 8px;
+  width: 20%;
+  border: none;
+  background: #3baa08;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #d5ec53;
+  color: white;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+li {
+  background: white;
+  color: black;
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+li.checked {
+  text-decoration: line-through;
+  background: #1e8e3e;
+  color: white;
+}
+
+.delete {
+  background: red;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete:hover {
+  background: darkred;
+}
